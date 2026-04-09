@@ -1,24 +1,78 @@
-# social_graph
+# Social Graph
 
-## Project setup
-```
+Интерактивная демо-визуализация экономического графа на `Vue 3`, `Pinia` и `Three.js`.
+
+Приложение показывает сеть узлов и маршрутов между ними: города, заводы, шахты, фермы, склады, порты и рынки. Поверх 3D-сцены отображаются текущие игровые показатели, состояние экономики, фильтры маршрутов и панель деталей для выбранного узла или маршрута.
+
+![Интерфейс проекта](./docs/image.png)
+
+## Возможности
+
+- 3D-визуализация графа с навигацией по сцене.
+- Выбор узлов и маршрутов с просмотром подробных метрик.
+- Имитация экономических тиков с обновлением доходов, расходов, загрузки и состояния сети.
+- Переключение скорости симуляции.
+- Фильтрация маршрутов по состоянию и типу ресурса.
+- Переключение режимов отображения.
+
+## Стек
+
+- `Vue 3`
+- `Pinia`
+- `Three.js`
+- `Vue CLI`
+
+## Запуск
+
+### Установка зависимостей
+
+```bash
 npm install
 ```
 
-### Compiles and hot-reloads for development
-```
+### Режим разработки
+
+```bash
 npm run serve
 ```
 
-### Compiles and minifies for production
-```
+После запуска приложение обычно доступно по адресу `http://localhost:8080`.
+
+### Production-сборка
+
+```bash
 npm run build
 ```
 
-### Lints and fixes files
-```
+### Проверка линтером
+
+```bash
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## Структура проекта
+
+```text
+src/
+  components/
+    controls/   # нижняя панель управления
+    graph/      # 3D-сцена графа
+    panels/     # правая панель деталей
+    topbar/     # верхняя панель статистики
+  data/         # мок-данные графа
+  stores/       # состояние приложения и симуляции
+  types/        # метаданные узлов, ресурсов и состояний
+  views/        # основной экран приложения
+```
+
+## Как устроено
+
+- [src/data/mockGraph.js](/Users/mac/Documents/codding/vue/social_graph/src/data/mockGraph.js) содержит исходные узлы и маршруты.
+- [src/stores/graphStore.js](/Users/mac/Documents/codding/vue/social_graph/src/stores/graphStore.js) управляет графом, связями и обновлением состояния узлов.
+- [src/stores/gameStore.js](/Users/mac/Documents/codding/vue/social_graph/src/stores/gameStore.js) отвечает за глобальные экономические показатели и тик симуляции.
+- [src/stores/uiStore.js](/Users/mac/Documents/codding/vue/social_graph/src/stores/uiStore.js) хранит выбор пользователя, фильтры и режимы отображения.
+- [src/components/graph/GraphScene.vue](/Users/mac/Documents/codding/vue/social_graph/src/components/graph/GraphScene.vue) рендерит 3D-граф и взаимодействие со сценой.
+
+## Назначение
+
+Проект подходит как прототип интерфейса экономической стратегии, визуализация логистической сети или демонстрация связки `Vue + Pinia + Three.js` для интерактивных дашбордов и игровых UI.
